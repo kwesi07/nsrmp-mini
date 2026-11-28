@@ -2,7 +2,7 @@
 
 ## Round 3 on the formal test scenes
 
-Moved-object IoU (IoU-M), mean ± sample standard deviation across seeds 0–9. Each independently trained model uses its own final checkpoint, parser and move mode on 1,000 test scenes per instruction length.
+Moved-object IoU (IoU-M), mean ± sample standard deviation across seeds 0–9. Each independently trained model uses its own final checkpoint, parser and move mode on 1,000 test scenes per instruction length. All groups train on single-step instructions only (`training_examples` calls `make_dataset` with its default `n_steps=(1, 1)`), so the Two-step column measures generalisation to an unseen instruction length; "mixed" means simple plus relational instructions, not multi-step.
 
 ```text
 Group  Parser   Backend       Loss      Schedule  Move   Single-step       Two-step

@@ -151,7 +151,7 @@ classifier, versus softmax attention with a pooled-context relation term. It is 
 
 ### Issue #1 round 3
 
-Each group trained from scratch on seeds 0–9. The table gives mean moved-object IoU (IoU-M) on the formal test set, with 1,000 scenes per seed and instruction length. Each group uses its own parser, final checkpoint and move mode. The neural backend is `ParsedNeuralBaseline`.
+Each group trained from scratch on seeds 0–9. The table gives mean moved-object IoU (IoU-M) on the formal test set, with 1,000 scenes per seed and instruction length. Each group uses its own parser, final checkpoint and move mode. The neural backend is `ParsedNeuralBaseline`. All groups train on single-step instructions only (`training_examples` calls `make_dataset` with its default `n_steps=(1, 1)`), so the Two-step column measures generalisation to an unseen instruction length; "mixed" means simple plus relational instructions, not multi-step.
 
 | Group | Parser | Backend | Loss | Schedule | Move | Single-step | Two-step |
 |---|---|---|---|---|---|---:|---:|
