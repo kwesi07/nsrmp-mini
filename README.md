@@ -2,7 +2,7 @@
 
 A small, from-scratch re-implementation of the core ideas of
 
-> Namasivayam K., Singh H., Bindal V., Tuli A., Agrawal V., Jain R., Singla P., Paul R.
+> Kalithasan N., Singh H., Bindal V., Tuli A., Agrawal V., Jain R., Singla P., Paul R.
 > **Learning Neuro-symbolic Programs for Language Guided Robot Manipulation.** ICRA 2023.
 > [arXiv:2211.06652](https://arxiv.org/abs/2211.06652)
 
@@ -15,7 +15,8 @@ over learned concepts (Filter / Relate / Unique + an Action Simulator, trained o
 object boxes) handles relational instructions and generalises better than a purely neural
 language-attention model. In our simplified world, with the parse held equal, we do **not** find that advantage
 (see Discussion). Issue #1 also trains a parser from final-scene loss and compares the two backends
-under soft and hard object selection. [Current Issue #1 results](#issue-1-round-3)
+under soft and hard object selection (merged in PR #4). With learned parsers, the symbolic model was ahead
+on average, but by a margin small relative to seed-to-seed variation. [Current Issue #1 results](#issue-1-round-3)
 
 It is **not** a reproduction of the paper's numbers. The world is a 2D top-down blocks world with
 no images, no robot and no object detector. All code is ours; no code from the official repository was
@@ -306,9 +307,13 @@ The *ideas* come from NSRMP (program-based visual reasoning + Action Simulator t
 comparison) and from NS-CL (soft Filter/Relate/Unique execution with concept embeddings). We reused no code from either project;
 the only third-party libraries are PyTorch, NumPy, Matplotlib and pytest.
 
+## Team and citing
+
+Group project for COMP3314 (Machine Learning), The University of Hong Kong, by Kwesi Owusu-Ofori ([kwesi07](https://github.com/kwesi07)), Wang Zhonglin ([Pearlue](https://github.com/Pearlue), learned parser and Issue #1 experiments) and Zheng Haoyan ([f1At](https://github.com/f1At)). The group report cites this repository at commit [`e5becd4`](https://github.com/kwesi07/nsrmp-mini/tree/e5becd45b855e775f92527a4a02cfe7902370e8e), the merge of PR #4, which contains every result quoted in the report.
+
 ## Honest limitations
 
-All experiments use gold boxes, templated language and a fixed splitter. The original study used three seeds and one shared hyperparameter setting chosen on seed-0 data. Issue #1 round 3 used ten seeds per group and a shared configuration selected on validation data for the learned-parser groups. The parse-matched baseline's
+All experiments use gold boxes, templated language and a fixed splitter. The original study used three seeds and one shared hyperparameter setting chosen on seed-0 data. Issue #1 round 3 used ten seeds per group and a shared configuration selected on validation data for the learned-parser groups, and trained every group on single-step instructions only, so its two-step scores measure generalisation to an unseen length. The parse-matched baseline's
 attention design was chosen after diagnostic runs evaluated on the same test-set generator (seeds 0-2), so it is
 slightly favoured by selection; the choice was made on a structural principle (attention may only sharpen by matching
 words; one shared Find module), not by sweeping hyper-parameters.
